@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guida grammaticale — riferimento rapido</title>
+<style>
+:root{--ink:#1f2937;--muted:#4b5563;--accent:#b91c1c;--soft:#f8fafc;--line:#e5e7eb;--r:12px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,Arial,sans-serif;color:var(--ink);margin:0;background:#fff;line-height:1.6;font-size:16px}
+header{background:var(--accent);color:#fff;padding:30px 24px;text-align:center}
+header h1{margin:0;font-size:28px;letter-spacing:.01em}
+header p{margin:8px auto 0;opacity:.94;max-width:720px}
+header a{color:#fff;font-weight:700;text-decoration:none}
+header a:hover{text-decoration:underline}
+main{max-width:1000px;margin:0 auto;padding:24px}
+a:focus-visible{outline:3px solid #2563eb;outline-offset:2px;border-radius:3px}
+
+h2{color:var(--accent);border-bottom:2px solid var(--line);padding-bottom:6px;margin-top:48px;font-size:1.55rem;scroll-margin-top:16px}
+h3{margin:28px 0 8px;padding-left:10px;border-left:4px solid var(--accent);font-size:1.12rem;color:#111827}
+
+/* tabelle */
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);margin:14px 0;background:#fff}
+table{width:100%;border-collapse:collapse;margin:0;font-size:15px}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{background:var(--soft);color:#374151;font-size:13.5px;font-weight:700;white-space:nowrap}
+tr:nth-child(even) td{background:#fcfcfd}
+td[lang=ja]{font-size:20px;line-height:1.9}
+span[lang=ja]{font-size:18px}
+rt{font-size:.55em}
+ruby{ruby-position:over}
+
+/* box di nota */
+.note,.tip{padding:12px 14px;border-radius:8px;margin:14px 0;border-left:4px solid}
+.note{background:#fff7ed;border-color:#f59e0b}
+.tip{background:#eff6ff;border-color:#2563eb}
+ul{padding-left:22px}
+li{margin:5px 0}
+small{font-size:13px;color:var(--muted)}
+.small{font-size:13px;color:var(--muted)}
+
+/* particelle: un colore per funzione */
+.p-wa{--fg:#b91c1c;--bg:#fee2e2}
+.p-ga{--fg:#c2410c;--bg:#ffedd5}
+.p-wo{--fg:#1d4ed8;--bg:#dbeafe}
+.p-ni{--fg:#15803d;--bg:#dcfce7}
+.p-e{--fg:#0f766e;--bg:#ccfbf1}
+.p-de{--fg:#7e22ce;--bg:#f3e8ff}
+.p-to{--fg:#be185d;--bg:#fce7f3}
+.p-no{--fg:#a16207;--bg:#fef3c7}
+.p-ka{--fg:#475569;--bg:#e2e8f0}
+.p-mo{--fg:#4338ca;--bg:#e0e7ff}
+.p-kara{--fg:#0e7490;--bg:#cffafe}
+.p-made{--fg:#4d7c0f;--bg:#ecfccb}
+.p{color:var(--fg);background:var(--bg);font-weight:700;border-radius:5px;padding:.02em .24em;margin:0 .06em}
+.pq{color:var(--fg);font-weight:700}
+/* parole grammaticali: fine del verbo e copula */
+.vend{font-weight:700;color:#111827;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em;text-decoration-color:#6b7280}
+.cop{font-weight:700;color:#111827;background:#e5e7eb;border-radius:5px;padding:.02em .24em}
+
+/* prima colonna della tabella delle particelle */
+.scroll table td.pglyph{font-size:26px;font-weight:700;text-align:center;color:var(--fg);background:var(--bg);width:84px;line-height:1.3;vertical-align:middle}
+.pr td:nth-child(2){color:var(--fg);font-weight:700}
+
+/* legenda */
+.legend{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin:18px 0}
+.legend strong{display:block;margin-bottom:10px;color:var(--accent);font-size:17px}
+.legend ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:6px 14px}
+.legend li{margin:0;font-size:14px;display:flex;align-items:center;gap:8px}
+.legend .p,.legend .cop,.legend .vend{min-width:2.6em;text-align:center;font-size:18px}
+
+/* frecce di flusso e chip */
+.formula{display:grid;gap:10px;margin:16px 0;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--soft)}
+.frow,.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flow{margin:10px 0}
+.flabel{width:92px;font-weight:700;color:var(--muted);font-size:14px}
+.chip{display:inline-block;padding:5px 12px;border-radius:8px;font-weight:600;color:var(--fg,#111827);background:var(--bg,#fff);border:1.5px solid var(--fg,#9ca3af);font-size:15px}
+.chip b{font-size:18px;margin-left:.2em}
+.c-verb{background:#1f2937;color:#fff;border-color:#1f2937}
+.c-noun{--fg:#374151;--bg:#fff}
+.arr{color:#6b7280;font-weight:700}
+
+/* diagrammi */
+.diagram{margin:18px 0;border:1px solid var(--line);border-radius:var(--r);background:#fff;padding:12px 12px 4px}
+.dia-scroll{overflow-x:auto}
+.diagram svg{display:block;width:100%;min-width:600px;height:auto}
+.diagram figcaption{font-size:14.5px;color:#374151;padding:10px 4px 8px;border-top:1px dashed var(--line);margin-top:8px}
+
+/* navigazione */
+.page-nav{background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin:18px 0}
+.page-nav strong.t{display:block;margin-bottom:8px;font-size:18px;color:var(--accent)}
+.page-nav ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px}
+.page-nav li{margin:0}
+.page-nav a{display:block;padding:7px 10px;border-radius:8px;background:#fff;border:1px solid var(--line);color:var(--accent);font-weight:700;text-decoration:none}
+.page-nav a:hover{border-color:var(--accent)}
+.section-nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:28px 0;padding-top:12px;border-top:1px solid var(--line)}
+.section-nav a{color:var(--accent);font-weight:700;text-decoration:none}
+.section-nav a:hover{text-decoration:underline}
+
+@media (max-width:640px){
+main{padding:16px}
+header h1{font-size:24px}
+th,td{padding:8px}
+.flabel{width:100%}
+}
+
+@media print {
+@page{size:A4 portrait;margin:14mm 12mm}
+html,body{background:#fff!important;font-size:10.5pt}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+header{background:var(--accent)!important;color:#fff!important;break-inside:avoid;page-break-inside:avoid}
+main{max-width:none;padding:0}
+h1,h2,h3,h4{break-after:avoid;page-break-after:avoid;break-inside:avoid;page-break-inside:avoid}
+p,ul,ol,li,.note,.tip,.small,.diagram,.legend,.formula{break-inside:avoid;page-break-inside:avoid}
+.scroll{border:0;overflow:visible}
+table{width:100%;border-collapse:collapse;break-inside:auto;page-break-inside:auto}
+tr{break-inside:avoid;page-break-inside:avoid}
+td,th{break-inside:avoid;page-break-inside:avoid}
+.diagram svg{min-width:0}
+h2{break-before:page;page-break-before:always}
+main>h2:first-of-type{break-before:auto;page-break-before:auto}
+.page-nav,.section-nav,.site-menu{break-inside:avoid;page-break-inside:avoid}
+.section-nav,.site-menu{display:none}
+}
+</style>
+<link rel="stylesheet" href="../css/menu.css">
+</head>
+<body>
+<header>
+<h1>Guida grammaticale</h1>
+<p>Corso di giapponese per principianti — riferimento rapido su particelle, struttura della frase, numeri, verbi, dimostrativi, domande e saluti</p>
+<p><a href="../index.html">← Torna alla home</a></p>
+</header>
+<main>
+
+<nav class="page-nav" aria-label="Indice della guida">
+<strong class="t">Indice</strong>
+<ul>
+<li><a href="#particelle">1. Le particelle</a></li>
+<li><a href="#struttura">2. La struttura della frase</a></li>
+<li><a href="#numeri">3. I numeri: 1–10, decine e 100</a></li>
+<li><a href="#verbi">4. I verbi principali</a></li>
+<li><a href="#dimostrativi">5. Dimostrativi, pronomi e aggettivi</a></li>
+<li><a href="#domande">6. Le parole interrogative</a></li>
+<li><a href="#saluti">7. Saluti e frasi più diffuse</a></li>
+</ul>
+</nav>
+
+<div class="tip"><strong>Come leggere questa guida:</strong> è una consultazione rapida per le lezioni 1–9. Gli spazi nelle frasi sono didattici e i furigana indicano la lettura dei kanji. <span class="p p-wa" lang="ja">は</span>, <span class="p p-wo" lang="ja">を</span> e <span class="p p-e" lang="ja">へ</span>, quando sono particelle, si leggono <strong class="pq p-wa">wa</strong>, <strong class="pq p-wo">o</strong> ed <strong class="pq p-e">e</strong>. Nelle romanizzazioni delle lezioni manteniamo <em>ou</em> e <em>uu</em> (kyou, juu), mentre la guida romaji-kana usa i macron (kyō, jū).</div>
+
+<div class="legend"><strong>Legenda dei colori</strong><ul><li><span class="p p-wa" lang="ja">は</span> tema</li><li><span class="p p-ga" lang="ja">が</span> soggetto</li><li><span class="p p-wo" lang="ja">を</span> oggetto</li><li><span class="p p-ni" lang="ja">に</span> luogo di esistenza, momento</li><li><span class="p p-e" lang="ja">へ</span> meta</li><li><span class="p p-de" lang="ja">で</span> mezzo, strumento</li><li><span class="p p-to" lang="ja">と</span> con</li><li><span class="p p-no" lang="ja">の</span> di</li><li><span class="p p-mo" lang="ja">も</span> anche</li><li><span class="p p-ka" lang="ja">か</span> domanda</li><li><span class="p p-kara" lang="ja">から</span> da</li><li><span class="p p-made" lang="ja">まで</span> fino a</li><li><span class="vend" lang="ja">ます</span> fine del verbo</li><li><span class="cop" lang="ja">です</span> «essere» (copula)</li></ul></div>
+
+<h2 id="particelle">1. Le particelle</h2>
+<p>Le particelle seguono la parola a cui si riferiscono e ne indicano la funzione nella frase.</p>
+<div class="scroll">
+<table>
+<tr><th>Particella</th><th>Lettura</th><th>Funzione</th><th>Esempio</th></tr>
+<tr class="pr p-wa"><td lang="ja" class="pglyph">は</td><td>wa</td><td>tema della frase («quanto a…»)</td><td><span lang="ja">これ <span class="p p-wa" title="は — tema">は</span> ほん <span class="cop">です</span>。</span><br><small>Kore <span class="pq p-wa">wa</span> hon desu. — Questo è un libro.</small></td></tr>
+<tr class="pr p-no"><td lang="ja" class="pglyph">の</td><td>no</td><td>appartenenza o specificazione («di»)</td><td><span lang="ja">わたし <span class="p p-no" title="の — di">の</span> ほん</span><br><small>Watashi <span class="pq p-no">no</span> hon — Il mio libro</small></td></tr>
+<tr class="pr p-wo"><td lang="ja" class="pglyph">を</td><td>o</td><td>complemento oggetto</td><td><span lang="ja">パン <span class="p p-wo" title="を — oggetto">を</span> <ruby>食<rt>た</rt></ruby>べ<span class="vend">ます</span>。</span><br><small>Pan <span class="pq p-wo">o</span> tabemasu. — Mangio il pane.</small></td></tr>
+<tr class="pr p-ni"><td lang="ja" class="pglyph">に</td><td>ni</td><td>luogo di esistenza (con います／あります); momento preciso</td><td><span lang="ja">へや <span class="p p-ni" title="に — luogo di esistenza, momento">に</span> ねこ <span class="p p-ga" title="が — soggetto">が</span> い<span class="vend">ます</span>。</span><br><small>Heya <span class="pq p-ni">ni</span> neko <span class="pq p-ga">ga</span> imasu. — Nella stanza c’è un gatto.</small><br><span lang="ja"><ruby>三<rt>さん</rt></ruby><ruby>時<rt>じ</rt></ruby> <span class="p p-ni" title="に — luogo di esistenza, momento">に</span> <ruby>来<rt>き</rt></ruby><span class="vend">ます</span>。</span><br><small>Sanji <span class="pq p-ni">ni</span> kimasu. — Vengo alle tre.</small></td></tr>
+<tr class="pr p-e"><td lang="ja" class="pglyph">へ</td><td>e</td><td>meta di un movimento</td><td><span lang="ja"><ruby>学校<rt>がっこう</rt></ruby> <span class="p p-e" title="へ — meta">へ</span> <ruby>行<rt>い</rt></ruby>き<span class="vend">ます</span>。</span><br><small>Gakkou <span class="pq p-e">e</span> ikimasu. — Vado a scuola.</small></td></tr>
+<tr class="pr p-ka"><td lang="ja" class="pglyph">か</td><td>ka</td><td>domanda, a fine frase</td><td><span lang="ja">これ <span class="p p-wa" title="は — tema">は</span> ほん <span class="cop">です</span><span class="p p-ka" title="か — domanda">か</span>。</span><br><small>Kore <span class="pq p-wa">wa</span> hon desu <span class="pq p-ka">ka</span>. — Questo è un libro?</small></td></tr>
+<tr class="pr p-to"><td lang="ja" class="pglyph">と</td><td>to</td><td>con (compagnia)</td><td><span lang="ja"><ruby>友達<rt>ともだち</rt></ruby> <span class="p p-to" title="と — con">と</span> <ruby>行<rt>い</rt></ruby>き<span class="vend">ます</span>。</span><br><small>Tomodachi <span class="pq p-to">to</span> ikimasu. — Vado con un amico.</small></td></tr>
+<tr class="pr p-de"><td lang="ja" class="pglyph">で</td><td>de</td><td>mezzo o strumento</td><td><span lang="ja"><ruby>電車<rt>でんしゃ</rt></ruby> <span class="p p-de" title="で — mezzo, strumento">で</span> <ruby>行<rt>い</rt></ruby>き<span class="vend">ます</span>。</span><br><small>Densha <span class="pq p-de">de</span> ikimasu. — Vado in treno.</small><br><span lang="ja">ペン <span class="p p-de" title="で — mezzo, strumento">で</span> <ruby>書<rt>か</rt></ruby>き<span class="vend">ます</span>。</span><br><small>Pen <span class="pq p-de">de</span> kakimasu. — Scrivo con la penna.</small></td></tr>
+<tr class="pr p-kara"><td lang="ja" class="pglyph">から</td><td>kara</td><td>da (inizio di tempo o luogo)</td><td><span lang="ja"><ruby>九<rt>く</rt></ruby><ruby>時<rt>じ</rt></ruby> <span class="p p-kara" title="から — da">から</span> <span class="cop">です</span>。</span><br><small>Kuji <span class="pq p-kara">kara</span> desu. — È dalle nove.</small></td></tr>
+<tr class="pr p-made"><td lang="ja" class="pglyph">まで</td><td>made</td><td>fino a (fine di tempo o luogo)</td><td><span lang="ja"><ruby>三<rt>さん</rt></ruby><ruby>時<rt>じ</rt></ruby> <span class="p p-made" title="まで — fino a">まで</span> <span class="cop">です</span>。</span><br><small>Sanji <span class="pq p-made">made</span> desu. — È fino alle tre.</small></td></tr>
+</table>
+</div>
+<p>Altre due particelle viste nelle lezioni:</p>
+<div class="scroll">
+<table>
+<tr><th>Particella</th><th>Lettura</th><th>Funzione</th><th>Esempio</th></tr>
+<tr class="pr p-ga"><td lang="ja" class="pglyph">が</td><td>ga</td><td>soggetto, soprattutto con います／あります</td><td><span lang="ja">へや <span class="p p-ni" title="に — luogo di esistenza, momento">に</span> ねこ <span class="p p-ga" title="が — soggetto">が</span> い<span class="vend">ます</span>。</span><br><small>Heya <span class="pq p-ni">ni</span> neko <span class="pq p-ga">ga</span> imasu. — Nella stanza c’è un gatto.</small></td></tr>
+<tr class="pr p-mo"><td lang="ja" class="pglyph">も</td><td>mo</td><td>anche (sostituisce <span class="p p-wa" lang="ja">は</span>, <span class="p p-ga" lang="ja">が</span>, <span class="p p-wo" lang="ja">を</span>)</td><td><span lang="ja">いぬ <span class="p p-mo" title="も — anche">も</span> い<span class="vend">ます</span>。</span><br><small>Inu <span class="pq p-mo">mo</span> imasu. — C’è anche un cane.</small></td></tr>
+</table>
+</div>
+<div class="tip"><strong>Ordine consigliato nella frase</strong> (il verbo è sempre alla fine):<div class="flow"><span class="chip p-ni">tempo <b lang="ja">に</b></span><span class="arr">→</span><span class="chip p-to">persona <b lang="ja">と</b></span><span class="arr">→</span><span class="chip p-de">mezzo <b lang="ja">で</b></span><span class="arr">→</span><span class="chip p-e">meta <b lang="ja">へ</b></span><span class="arr">→</span><span class="chip c-verb">verbo</span></div>Esempio: <span lang="ja" class="ex"><ruby>月<rt>げつ</rt></ruby><ruby>曜日<rt>ようび</rt></ruby> <span class="p p-ni" title="に — luogo di esistenza, momento">に</span> <ruby>友達<rt>ともだち</rt></ruby> <span class="p p-to" title="と — con">と</span> <ruby>電車<rt>でんしゃ</rt></ruby> <span class="p p-de" title="で — mezzo, strumento">で</span> <ruby>東京<rt>とうきょう</rt></ruby> <span class="p p-e" title="へ — meta">へ</span> <ruby>行<rt>い</rt></ruby>き<span class="vend">ます</span>。</span><br><small>Getsuyoubi <span class="pq p-ni">ni</span> tomodachi <span class="pq p-to">to</span> densha <span class="pq p-de">de</span> Toukyou <span class="pq p-e">e</span> ikimasu. — Lunedì vado a Tokyo in treno con un amico.</small></div>
+<p class="note"><span class="p p-ni" lang="ja">に</span> si usa con orari, giorni della settimana e mesi, ma non con <ruby>今日<rt>きょう</rt></ruby>, <ruby>明日<rt>あした</rt></ruby> e いつ. <span class="p p-kara" lang="ja">から</span> e <span class="p p-made" lang="ja">まで</span> si usano insieme per «da… a…».</p>
+
+<div class="section-nav">
+<a href="#struttura">Avanti: La struttura della frase →</a>
+</div>
+
+<h2 id="struttura">2. La struttura della frase</h2>
+<p>In italiano il verbo sta di solito subito dopo il soggetto e i complementi lo seguono. In giapponese l’ordine è diverso: <strong>il verbo (o です) chiude sempre la frase</strong> e ogni elemento che lo precede porta una particella che ne indica la funzione. Per questo, nei diagrammi, le frecce si incrociano.</p>
+<div class="formula" aria-label="Schema generale">
+<div class="frow"><span class="flabel">Italiano</span><span class="chip p-wa">Soggetto</span><span class="arr">→</span><span class="chip c-verb">Verbo</span><span class="arr">→</span><span class="chip p-wo">Complementi</span></div>
+<div class="frow"><span class="flabel">Giapponese</span><span class="chip p-wa">Tema <b lang="ja">は</b></span><span class="arr">→</span><span class="chip p-wo">Complementi <b lang="ja">を に で …</b></span><span class="arr">→</span><span class="chip c-verb">Verbo</span></div>
+</div>
+<p class="small">Nei diagrammi ogni colore corrisponde a una funzione, come nella legenda; le caselle nere sono il verbo. Su schermi piccoli i diagrammi si scorrono lateralmente.</p>
+
+<h3>La frase base</h3>
+<figure class="diagram"><div class="dia-scroll"><svg viewBox="0 0 720 262" role="img" aria-labelledby="tA" xmlns="http://www.w3.org/2000/svg"><title id="tA">Io mangio il pane: in italiano soggetto, verbo, oggetto; in giapponese tema, oggetto, verbo</title><defs><marker id="aAverb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2937"/></marker><marker id="aAwa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="aAwo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker></defs><text x="0" y="49.0" font-size="14" font-weight="600" fill="#6b7280">Italiano</text><text x="0" y="215.0" font-size="14" font-weight="600" fill="#6b7280">Giapponese</text><path d="M186.3 77 C186.3 121.0 186.3 121.0 186.3 165" fill="none" stroke="#b91c1c" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aAwa)"/><path d="M403.0 77 C403.0 121.0 619.7 121.0 619.7 165" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aAverb)"/><path d="M619.7 77 C619.7 121.0 403.0 121.0 403.0 165" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aAwo)"/><rect x="96.0" y="14" width="180.7" height="60" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/><text x="186.3" y="42" text-anchor="middle" font-size="18" font-weight="700" fill="#b91c1c">Io</text><text x="186.3" y="61" text-anchor="middle" font-size="12" fill="#b91c1c" opacity=".9">soggetto</text><rect x="312.7" y="14" width="180.7" height="60" rx="10" fill="#1f2937" stroke="#1f2937" stroke-width="0"/><text x="403.0" y="42" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">mangio</text><text x="403.0" y="61" text-anchor="middle" font-size="12" fill="#ffffff" opacity=".9">verbo</text><rect x="529.3" y="14" width="180.7" height="60" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/><text x="619.7" y="42" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">il pane</text><text x="619.7" y="61" text-anchor="middle" font-size="12" fill="#1d4ed8" opacity=".9">oggetto</text><rect x="96.0" y="170" width="180.7" height="80" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/><text lang="ja" x="186.3" y="206" text-anchor="middle" font-size="24" font-weight="600" fill="#111827"><tspan>わたし</tspan><tspan dx="6" fill="#b91c1c" font-weight="700">は</tspan></text><text x="186.3" y="232" text-anchor="middle" font-size="13" fill="#4b5563"><tspan>watashi</tspan><tspan dx="4" font-weight="700" fill="#b91c1c">wa</tspan></text><rect x="312.7" y="170" width="180.7" height="80" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/><text lang="ja" x="403.0" y="206" text-anchor="middle" font-size="24" font-weight="600" fill="#111827"><tspan>パン</tspan><tspan dx="6" fill="#1d4ed8" font-weight="700">を</tspan></text><text x="403.0" y="232" text-anchor="middle" font-size="13" fill="#4b5563"><tspan>pan</tspan><tspan dx="4" font-weight="700" fill="#1d4ed8">o</tspan></text><rect x="529.3" y="170" width="180.7" height="80" rx="10" fill="#1f2937" stroke="#1f2937" stroke-width="0"/><text lang="ja" x="619.7" y="206" text-anchor="middle" font-size="24" font-weight="600" fill="#ffffff"><tspan>食べ</tspan><tspan text-decoration="underline" font-weight="700">ます</tspan></text><text x="619.7" y="232" text-anchor="middle" font-size="13" fill="#d1d5db"><tspan>tabemasu</tspan></text></svg></div><figcaption>In giapponese il verbo passa dal centro alla fine. <span class="p p-wa" lang="ja">は</span> indica il tema («quanto a me…») e <span class="p p-wo" lang="ja">を</span> l’oggetto: sono le particelle, non la posizione, a dire chi fa che cosa.</figcaption></figure>
+
+<h3>Più complementi: l’ordine consigliato</h3>
+<figure class="diagram"><div class="dia-scroll"><svg viewBox="0 0 720 262" role="img" aria-labelledby="tB" xmlns="http://www.w3.org/2000/svg"><title id="tB">Lunedì vado a Tokyo in treno con un amico: l’ordine dei complementi cambia e il verbo va in fondo</title><defs><marker id="aBde" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7e22ce"/></marker><marker id="aBe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker><marker id="aBni" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="aBto" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#be185d"/></marker><marker id="aBverb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2937"/></marker></defs><text x="0" y="49.0" font-size="14" font-weight="600" fill="#6b7280">Italiano</text><text x="0" y="215.0" font-size="14" font-weight="600" fill="#6b7280">Giapponese</text><path d="M151.8 77 C151.8 121.0 151.8 121.0 151.8 165" fill="none" stroke="#15803d" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aBni)"/><path d="M277.4 77 C277.4 121.0 654.2 121.0 654.2 165" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aBverb)"/><path d="M403.0 77 C403.0 121.0 528.6 121.0 528.6 165" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aBe)"/><path d="M528.6 77 C528.6 121.0 403.0 121.0 403.0 165" fill="none" stroke="#7e22ce" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aBde)"/><path d="M654.2 77 C654.2 121.0 277.4 121.0 277.4 165" fill="none" stroke="#be185d" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aBto)"/><rect x="96.0" y="14" width="111.6" height="60" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/><text x="151.8" y="42" text-anchor="middle" font-size="16" font-weight="700" fill="#15803d">Lunedì</text><text x="151.8" y="61" text-anchor="middle" font-size="12" fill="#15803d" opacity=".9">tempo</text><rect x="221.6" y="14" width="111.6" height="60" rx="10" fill="#1f2937" stroke="#1f2937" stroke-width="0"/><text x="277.4" y="42" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">vado</text><text x="277.4" y="61" text-anchor="middle" font-size="12" fill="#ffffff" opacity=".9">verbo</text><rect x="347.2" y="14" width="111.6" height="60" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/><text x="403.0" y="42" text-anchor="middle" font-size="16" font-weight="700" fill="#0f766e">a Tokyo</text><text x="403.0" y="61" text-anchor="middle" font-size="12" fill="#0f766e" opacity=".9">meta</text><rect x="472.8" y="14" width="111.6" height="60" rx="10" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.5"/><text x="528.6" y="42" text-anchor="middle" font-size="16" font-weight="700" fill="#7e22ce">in treno</text><text x="528.6" y="61" text-anchor="middle" font-size="12" fill="#7e22ce" opacity=".9">mezzo</text><rect x="598.4" y="14" width="111.6" height="60" rx="10" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/><text x="654.2" y="42" text-anchor="middle" font-size="16" font-weight="700" fill="#be185d">con un amico</text><text x="654.2" y="61" text-anchor="middle" font-size="12" fill="#be185d" opacity=".9">persona</text><rect x="96.0" y="170" width="111.6" height="80" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/><text lang="ja" x="151.8" y="206" text-anchor="middle" font-size="21" font-weight="600" fill="#111827"><tspan>月曜日</tspan><tspan dx="6" fill="#15803d" font-weight="700">に</tspan></text><text x="151.8" y="232" text-anchor="middle" font-size="13" fill="#4b5563"><tspan>getsuyoubi</tspan><tspan dx="4" font-weight="700" fill="#15803d">ni</tspan></text><rect x="221.6" y="170" width="111.6" height="80" rx="10" fill="#fce7f3" stroke="#be185d" stroke-width="1.5"/><text lang="ja" x="277.4" y="206" text-anchor="middle" font-size="21" font-weight="600" fill="#111827"><tspan>友達</tspan><tspan dx="6" fill="#be185d" font-weight="700">と</tspan></text><text x="277.4" y="232" text-anchor="middle" font-size="13" fill="#4b5563"><tspan>tomodachi</tspan><tspan dx="4" font-weight="700" fill="#be185d">to</tspan></text><rect x="347.2" y="170" width="111.6" height="80" rx="10" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.5"/><text lang="ja" x="403.0" y="206" text-anchor="middle" font-size="21" font-weight="600" fill="#111827"><tspan>電車</tspan><tspan dx="6" fill="#7e22ce" font-weight="700">で</tspan></text><text x="403.0" y="232" text-anchor="middle" font-size="13" fill="#4b5563"><tspan>densha</tspan><tspan dx="4" font-weight="700" fill="#7e22ce">de</tspan></text><rect x="472.8" y="170" width="111.6" height="80" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/><text lang="ja" x="528.6" y="206" text-anchor="middle" font-size="21" font-weight="600" fill="#111827"><tspan>東京</tspan><tspan dx="6" fill="#0f766e" font-weight="700">へ</tspan></text><text x="528.6" y="232" text-anchor="middle" font-size="13" fill="#4b5563"><tspan>Toukyou</tspan><tspan dx="4" font-weight="700" fill="#0f766e">e</tspan></text><rect x="598.4" y="170" width="111.6" height="80" rx="10" fill="#1f2937" stroke="#1f2937" stroke-width="0"/><text lang="ja" x="654.2" y="206" text-anchor="middle" font-size="21" font-weight="600" fill="#ffffff"><tspan>行き</tspan><tspan text-decoration="underline" font-weight="700">ます</tspan></text><text x="654.2" y="232" text-anchor="middle" font-size="13" fill="#d1d5db"><tspan>ikimasu</tspan></text></svg></div><figcaption>I complementi vanno tutti prima del verbo, nell’ordine consigliato tempo (<span class="p p-ni" lang="ja">に</span>) → persona (<span class="p p-to" lang="ja">と</span>) → mezzo (<span class="p p-de" lang="ja">で</span>) → meta (<span class="p p-e" lang="ja">へ</span>). L’ordine dei complementi è abbastanza flessibile; il verbo in fondo no.</figcaption></figure>
+
+<h3>La domanda</h3>
+<figure class="diagram"><div class="dia-scroll"><svg viewBox="0 0 720 262" role="img" aria-labelledby="tC" xmlns="http://www.w3.org/2000/svg"><title id="tC">Questo è un libro?: in giapponese です chiude la frase e か segue il verbo</title><defs><marker id="aCka" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="aCnoun" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7280"/></marker><marker id="aCverb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2937"/></marker><marker id="aCwa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker></defs><text x="0" y="49.0" font-size="14" font-weight="600" fill="#6b7280">Italiano</text><text x="0" y="215.0" font-size="14" font-weight="600" fill="#6b7280">Giapponese</text><path d="M166.0 77 C166.0 121.0 166.0 121.0 166.0 165" fill="none" stroke="#b91c1c" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aCwa)"/><path d="M324.0 77 C324.0 121.0 482.0 121.0 482.0 165" fill="none" stroke="#1f2937" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aCverb)"/><path d="M482.0 77 C482.0 121.0 324.0 121.0 324.0 165" fill="none" stroke="#6b7280" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aCnoun)"/><path d="M640.0 77 C640.0 121.0 640.0 121.0 640.0 165" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aCka)"/><rect x="96.0" y="14" width="140.0" height="60" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/><text x="166.0" y="42" text-anchor="middle" font-size="18" font-weight="700" fill="#b91c1c">Questo</text><text x="166.0" y="61" text-anchor="middle" font-size="12" fill="#b91c1c" opacity=".9">tema</text><rect x="254.0" y="14" width="140.0" height="60" rx="10" fill="#1f2937" stroke="#1f2937" stroke-width="0"/><text x="324.0" y="42" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">è</text><text x="324.0" y="61" text-anchor="middle" font-size="12" fill="#ffffff" opacity=".9">verbo essere</text><rect x="412.0" y="14" width="140.0" height="60" rx="10" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/><text x="482.0" y="42" text-anchor="middle" font-size="18" font-weight="700" fill="#374151">un libro</text><text x="482.0" y="61" text-anchor="middle" font-size="12" fill="#374151" opacity=".9">nome</text><rect x="570.0" y="14" width="140.0" height="60" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/><text x="640.0" y="42" text-anchor="middle" font-size="18" font-weight="700" fill="#475569">?</text><text x="640.0" y="61" text-anchor="middle" font-size="12" fill="#475569" opacity=".9">domanda</text><rect x="96.0" y="170" width="140.0" height="80" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5"/><text lang="ja" x="166.0" y="206" text-anchor="middle" font-size="24" font-weight="600" fill="#111827"><tspan>これ</tspan><tspan dx="6" fill="#b91c1c" font-weight="700">は</tspan></text><text x="166.0" y="232" text-anchor="middle" font-size="13" fill="#4b5563"><tspan>kore</tspan><tspan dx="4" font-weight="700" fill="#b91c1c">wa</tspan></text><rect x="254.0" y="170" width="140.0" height="80" rx="10" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/><text lang="ja" x="324.0" y="206" text-anchor="middle" font-size="24" font-weight="600" fill="#111827"><tspan>ほん</tspan></text><text x="324.0" y="232" text-anchor="middle" font-size="13" fill="#4b5563"><tspan>hon</tspan></text><rect x="412.0" y="170" width="140.0" height="80" rx="10" fill="#1f2937" stroke="#1f2937" stroke-width="0"/><text lang="ja" x="482.0" y="206" text-anchor="middle" font-size="24" font-weight="600" fill="#ffffff"><tspan text-decoration="underline" font-weight="700">です</tspan></text><text x="482.0" y="232" text-anchor="middle" font-size="13" fill="#d1d5db"><tspan>desu</tspan></text><rect x="570.0" y="170" width="140.0" height="80" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/><text lang="ja" x="640.0" y="206" text-anchor="middle" font-size="24" font-weight="600" fill="#111827"><tspan fill="#475569" font-weight="700">か</tspan></text><text x="640.0" y="232" text-anchor="middle" font-size="13" fill="#4b5563"><tspan>ka</tspan></text></svg></div><figcaption>Per fare una domanda non si cambia l’ordine delle parole: si aggiunge <span class="p p-ka" lang="ja">か</span> alla fine, dopo il verbo. Si passa da <span lang="ja">これ は ほん <span class="vend" lang="ja">です</span>。</span> a <span lang="ja">これ は ほん <span class="vend" lang="ja">です</span><span class="p p-ka" lang="ja">か</span>。</span></figcaption></figure>
+
+<h3>Chi specifica viene prima</h3>
+<figure class="diagram"><div class="dia-scroll"><svg viewBox="0 0 720 230" role="img" aria-labelledby="tD" xmlns="http://www.w3.org/2000/svg"><title id="tD">Il libro di Maria: in giapponese il possessore viene prima del nome</title><defs><marker id="aDno" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a16207"/></marker><marker id="aDnoun" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7280"/></marker></defs><text x="0" y="49.0" font-size="14" font-weight="600" fill="#6b7280">Italiano</text><text x="0" y="183.0" font-size="14" font-weight="600" fill="#6b7280">Giapponese</text><path d="M280.0 77 C280.0 105.0 526.0 105.0 526.0 133" fill="none" stroke="#6b7280" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aDnoun)"/><path d="M526.0 77 C526.0 105.0 280.0 105.0 280.0 133" fill="none" stroke="#a16207" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aDno)"/><rect x="175.0" y="14" width="210.0" height="60" rx="10" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/><text x="280.0" y="42" text-anchor="middle" font-size="18" font-weight="700" fill="#374151">il libro</text><text x="280.0" y="61" text-anchor="middle" font-size="12" fill="#374151" opacity=".9">nome</text><rect x="421.0" y="14" width="210.0" height="60" rx="10" fill="#fef3c7" stroke="#a16207" stroke-width="1.5"/><text x="526.0" y="42" text-anchor="middle" font-size="18" font-weight="700" fill="#a16207">di Maria</text><text x="526.0" y="61" text-anchor="middle" font-size="12" fill="#a16207" opacity=".9">possessore</text><rect x="175.0" y="138" width="210.0" height="80" rx="10" fill="#fef3c7" stroke="#a16207" stroke-width="1.5"/><text lang="ja" x="280.0" y="174" text-anchor="middle" font-size="24" font-weight="600" fill="#111827"><tspan>マリア</tspan><tspan dx="6" fill="#a16207" font-weight="700">の</tspan></text><text x="280.0" y="200" text-anchor="middle" font-size="13" fill="#4b5563"><tspan>Maria</tspan><tspan dx="4" font-weight="700" fill="#a16207">no</tspan></text><rect x="421.0" y="138" width="210.0" height="80" rx="10" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/><text lang="ja" x="526.0" y="174" text-anchor="middle" font-size="24" font-weight="600" fill="#111827"><tspan>ほん</tspan></text><text x="526.0" y="200" text-anchor="middle" font-size="13" fill="#4b5563"><tspan>hon</tspan></text></svg></div><figcaption>Il possessore con <span class="p p-no" lang="ja">の</span> precede il nome: «Maria の libro».</figcaption></figure>
+
+<figure class="diagram"><div class="dia-scroll"><svg viewBox="0 0 720 230" role="img" aria-labelledby="tE" xmlns="http://www.w3.org/2000/svg"><title id="tE">Un libro rosso: in giapponese l’aggettivo viene prima del nome</title><defs><marker id="aEno" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a16207"/></marker><marker id="aEnoun" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6b7280"/></marker></defs><text x="0" y="49.0" font-size="14" font-weight="600" fill="#6b7280">Italiano</text><text x="0" y="183.0" font-size="14" font-weight="600" fill="#6b7280">Giapponese</text><path d="M280.0 77 C280.0 105.0 526.0 105.0 526.0 133" fill="none" stroke="#6b7280" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aEnoun)"/><path d="M526.0 77 C526.0 105.0 280.0 105.0 280.0 133" fill="none" stroke="#a16207" stroke-width="2.5" stroke-linecap="round" marker-end="url(#aEno)"/><rect x="175.0" y="14" width="210.0" height="60" rx="10" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/><text x="280.0" y="42" text-anchor="middle" font-size="18" font-weight="700" fill="#374151">un libro</text><text x="280.0" y="61" text-anchor="middle" font-size="12" fill="#374151" opacity=".9">nome</text><rect x="421.0" y="14" width="210.0" height="60" rx="10" fill="#fef3c7" stroke="#a16207" stroke-width="1.5"/><text x="526.0" y="42" text-anchor="middle" font-size="18" font-weight="700" fill="#a16207">rosso</text><text x="526.0" y="61" text-anchor="middle" font-size="12" fill="#a16207" opacity=".9">aggettivo</text><rect x="175.0" y="138" width="210.0" height="80" rx="10" fill="#fef3c7" stroke="#a16207" stroke-width="1.5"/><text lang="ja" x="280.0" y="174" text-anchor="middle" font-size="24" font-weight="600" fill="#111827"><tspan>赤い</tspan></text><text x="280.0" y="200" text-anchor="middle" font-size="13" fill="#4b5563"><tspan>akai</tspan></text><rect x="421.0" y="138" width="210.0" height="80" rx="10" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/><text lang="ja" x="526.0" y="174" text-anchor="middle" font-size="24" font-weight="600" fill="#111827"><tspan>ほん</tspan></text><text x="526.0" y="200" text-anchor="middle" font-size="13" fill="#4b5563"><tspan>hon</tspan></text></svg></div><figcaption>Anche l’aggettivo in -い precede il nome: «rosso libro».</figcaption></figure>
+
+<div class="tip"><strong>Da ricordare</strong>
+<ul>
+<li>Il verbo (o <span class="cop" lang="ja">です</span>) è sempre l’ultima parola della frase, tranne <span class="p p-ka" lang="ja">か</span> nelle domande.</li>
+<li>La particella segue la parola a cui si riferisce, non la precede.</li>
+<li>Chi specifica un nome (possessore, aggettivo) sta davanti al nome.</li>
+<li>Soggetto e complementi ovvi si possono omettere: <span lang="ja">パン を 食べ<span class="vend" lang="ja">ます</span>。</span> basta per «mangio il pane».</li>
+</ul></div>
+
+<div class="section-nav">
+<a href="#particelle">← Indietro: Le particelle</a><a href="#numeri">Avanti: I numeri: 1–10, decine e 100 →</a>
+</div>
+
+<h2 id="numeri">3. I numeri: 1–10, decine e 100</h2>
+<div class="scroll">
+<table>
+<tr><th>Numero</th><th>Kanji</th><th>Giapponese</th><th>Romaji</th></tr>
+<tr><td>1</td><td lang="ja"><ruby>一<rt>いち</rt></ruby></td><td lang="ja">いち</td><td>ichi</td></tr>
+<tr><td>2</td><td lang="ja"><ruby>二<rt>に</rt></ruby></td><td lang="ja">に</td><td>ni</td></tr>
+<tr><td>3</td><td lang="ja"><ruby>三<rt>さん</rt></ruby></td><td lang="ja">さん</td><td>san</td></tr>
+<tr><td>4</td><td lang="ja"><ruby>四<rt>よん</rt></ruby></td><td lang="ja">よん / し</td><td>yon / shi</td></tr>
+<tr><td>5</td><td lang="ja"><ruby>五<rt>ご</rt></ruby></td><td lang="ja">ご</td><td>go</td></tr>
+<tr><td>6</td><td lang="ja"><ruby>六<rt>ろく</rt></ruby></td><td lang="ja">ろく</td><td>roku</td></tr>
+<tr><td>7</td><td lang="ja"><ruby>七<rt>なな</rt></ruby></td><td lang="ja">なな / しち</td><td>nana / shichi</td></tr>
+<tr><td>8</td><td lang="ja"><ruby>八<rt>はち</rt></ruby></td><td lang="ja">はち</td><td>hachi</td></tr>
+<tr><td>9</td><td lang="ja"><ruby>九<rt>きゅう</rt></ruby></td><td lang="ja">きゅう / く</td><td>kyuu / ku</td></tr>
+<tr><td>10</td><td lang="ja"><ruby>十<rt>じゅう</rt></ruby></td><td lang="ja">じゅう</td><td>juu</td></tr>
+</table>
+</div>
+<div class="scroll">
+<table>
+<tr><th>Numero</th><th>Kanji</th><th>Giapponese</th><th>Romaji</th></tr>
+<tr><td>20</td><td lang="ja"><ruby>二十<rt>にじゅう</rt></ruby></td><td lang="ja">にじゅう</td><td>nijuu</td></tr>
+<tr><td>30</td><td lang="ja"><ruby>三十<rt>さんじゅう</rt></ruby></td><td lang="ja">さんじゅう</td><td>sanjuu</td></tr>
+<tr><td>40</td><td lang="ja"><ruby>四十<rt>よんじゅう</rt></ruby></td><td lang="ja">よんじゅう</td><td>yonjuu</td></tr>
+<tr><td>50</td><td lang="ja"><ruby>五十<rt>ごじゅう</rt></ruby></td><td lang="ja">ごじゅう</td><td>gojuu</td></tr>
+<tr><td>60</td><td lang="ja"><ruby>六十<rt>ろくじゅう</rt></ruby></td><td lang="ja">ろくじゅう</td><td>rokujuu</td></tr>
+<tr><td>70</td><td lang="ja"><ruby>七十<rt>ななじゅう</rt></ruby></td><td lang="ja">ななじゅう</td><td>nanajuu</td></tr>
+<tr><td>80</td><td lang="ja"><ruby>八十<rt>はちじゅう</rt></ruby></td><td lang="ja">はちじゅう</td><td>hachijuu</td></tr>
+<tr><td>90</td><td lang="ja"><ruby>九十<rt>きゅうじゅう</rt></ruby></td><td lang="ja">きゅうじゅう</td><td>kyuujuu</td></tr>
+<tr><td>100</td><td lang="ja"><ruby>百<rt>ひゃく</rt></ruby></td><td lang="ja">ひゃく</td><td>hyaku</td></tr>
+</table>
+</div>
+<p class="note">Per formare gli altri numeri si dice prima la decina e poi l’unità: 21 = <ruby>二十一<rt>にじゅういち</rt></ruby> nijuuichi, 38 = <ruby>三十八<rt>さんじゅうはち</rt></ruby> sanjuuhachi. Per contare si preferisce よん per 4 e なな per 7. Ore irregolari: <ruby>四<rt>よ</rt></ruby><ruby>時<rt>じ</rt></ruby> yoji, <ruby>七<rt>しち</rt></ruby><ruby>時<rt>じ</rt></ruby> shichiji, <ruby>九<rt>く</rt></ruby><ruby>時<rt>じ</rt></ruby> kuji.</p>
+
+<div class="section-nav">
+<a href="#struttura">← Indietro: La struttura della frase</a><a href="#verbi">Avanti: I verbi principali →</a>
+</div>
+
+<h2 id="verbi">4. I verbi principali</h2>
+<h3>です, あります e います</h3>
+<div class="scroll">
+<table>
+<tr><th>Verbo</th><th>Romaji</th><th>Significato</th><th>Negativo</th></tr>
+<tr><td lang="ja"><span class="cop">です</span></td><td>desu</td><td>essere (è, sono…); passato: <span lang="ja"><span class="cop">でした</span></span> deshita</td><td><span lang="ja">ではあり<span class="vend">ません</span> / じゃあり<span class="vend">ません</span></span><br><small>dewa arimasen / ja arimasen</small></td></tr>
+<tr><td lang="ja">あり<span class="vend">ます</span></td><td>arimasu</td><td>esserci, trovarsi (cose, piante)</td><td><span lang="ja">あり<span class="vend">ません</span></span> <small>arimasen</small></td></tr>
+<tr><td lang="ja">い<span class="vend">ます</span></td><td>imasu</td><td>esserci, trovarsi (persone, animali)</td><td><span lang="ja">い<span class="vend">ません</span></span> <small>imasen</small></td></tr>
+</table>
+</div>
+<p>Esempi:</p>
+<p><span lang="ja">これ <span class="p p-wa" title="は — tema">は</span> ほん <span class="cop">です</span>。</span><br><small>Kore <span class="pq p-wa">wa</span> hon desu. — Questo è un libro.</small><br><span lang="ja">つくえ <span class="p p-no" title="の — di">の</span> <ruby>上<rt>うえ</rt></ruby> <span class="p p-ni" title="に — luogo di esistenza, momento">に</span> ほん <span class="p p-ga" title="が — soggetto">が</span> あり<span class="vend">ます</span>。</span><br><small>Tsukue <span class="pq p-no">no</span> ue <span class="pq p-ni">ni</span> hon <span class="pq p-ga">ga</span> arimasu. — Sul tavolo c’è un libro.</small><br><span lang="ja">へや <span class="p p-ni" title="に — luogo di esistenza, momento">に</span> ねこ <span class="p p-ga" title="が — soggetto">が</span> い<span class="vend">ます</span>。</span><br><small>Heya <span class="pq p-ni">ni</span> neko <span class="pq p-ga">ga</span> imasu. — Nella stanza c’è un gatto.</small></p>
+<h3>Verbi di azione (forma in -ます)</h3>
+<div class="scroll">
+<table>
+<tr><th>Verbo</th><th>Romaji</th><th>Significato</th><th>Negativo</th><th>Romaji</th></tr>
+<tr><td lang="ja"><ruby>食<rt>た</rt></ruby>べ<span class="vend">ます</span></td><td>tabemasu</td><td>mangiare</td><td lang="ja"><ruby>食<rt>た</rt></ruby>べ<span class="vend">ません</span></td><td>tabemasen</td></tr>
+<tr><td lang="ja"><ruby>飲<rt>の</rt></ruby>み<span class="vend">ます</span></td><td>nomimasu</td><td>bere</td><td lang="ja"><ruby>飲<rt>の</rt></ruby>み<span class="vend">ません</span></td><td>nomimasen</td></tr>
+<tr><td lang="ja"><ruby>買<rt>か</rt></ruby>い<span class="vend">ます</span></td><td>kaimasu</td><td>comprare</td><td lang="ja"><ruby>買<rt>か</rt></ruby>い<span class="vend">ません</span></td><td>kaimasen</td></tr>
+<tr><td lang="ja"><ruby>見<rt>み</rt></ruby><span class="vend">ます</span></td><td>mimasu</td><td>vedere, guardare</td><td lang="ja"><ruby>見<rt>み</rt></ruby><span class="vend">ません</span></td><td>mimasen</td></tr>
+<tr><td lang="ja"><ruby>聞<rt>き</rt></ruby>き<span class="vend">ます</span></td><td>kikimasu</td><td>ascoltare, sentire</td><td lang="ja"><ruby>聞<rt>き</rt></ruby>き<span class="vend">ません</span></td><td>kikimasen</td></tr>
+<tr><td lang="ja"><ruby>読<rt>よ</rt></ruby>み<span class="vend">ます</span></td><td>yomimasu</td><td>leggere</td><td lang="ja"><ruby>読<rt>よ</rt></ruby>み<span class="vend">ません</span></td><td>yomimasen</td></tr>
+<tr><td lang="ja"><ruby>書<rt>か</rt></ruby>き<span class="vend">ます</span></td><td>kakimasu</td><td>scrivere</td><td lang="ja"><ruby>書<rt>か</rt></ruby>き<span class="vend">ません</span></td><td>kakimasen</td></tr>
+<tr><td lang="ja">し<span class="vend">ます</span></td><td>shimasu</td><td>fare</td><td lang="ja">し<span class="vend">ません</span></td><td>shimasen</td></tr>
+<tr><td lang="ja"><ruby>行<rt>い</rt></ruby>き<span class="vend">ます</span></td><td>ikimasu</td><td>andare</td><td lang="ja"><ruby>行<rt>い</rt></ruby>き<span class="vend">ません</span></td><td>ikimasen</td></tr>
+<tr><td lang="ja"><ruby>来<rt>き</rt></ruby><span class="vend">ます</span></td><td>kimasu</td><td>venire</td><td lang="ja"><ruby>来<rt>き</rt></ruby><span class="vend">ません</span></td><td>kimasen</td></tr>
+<tr><td lang="ja"><ruby>帰<rt>かえ</rt></ruby>り<span class="vend">ます</span></td><td>kaerimasu</td><td>tornare</td><td lang="ja"><ruby>帰<rt>かえ</rt></ruby>り<span class="vend">ません</span></td><td>kaerimasen</td></tr>
+</table>
+</div>
+<p class="note">La forma in -ます è cortese e non cambia con la persona: tabemasu = «mangio, mangi, mangia…». Negativo: <span class="vend" lang="ja">ます</span> → <span class="vend" lang="ja">ません</span>. Invito: ませんか (「<ruby>行<rt>い</rt></ruby>きませんか」 «andiamo?») e ましょう (「<ruby>行<rt>い</rt></ruby>きましょう」 «andiamo!»). Il verbo va sempre alla fine della frase.</p>
+
+<div class="section-nav">
+<a href="#numeri">← Indietro: I numeri: 1–10, decine e 100</a><a href="#dimostrativi">Avanti: Dimostrativi, pronomi e aggettivi →</a>
+</div>
+
+<h2 id="dimostrativi">5. Dimostrativi, pronomi e aggettivi</h2>
+<h3>Dimostrativi</h3>
+<div class="scroll">
+<table>
+<tr><th>Parola</th><th>Romaji</th><th>Significato</th><th>Esempio</th></tr>
+<tr><td lang="ja">これ</td><td>kore</td><td>questo (vicino a chi parla)</td><td><span lang="ja">これ <span class="p p-wa" title="は — tema">は</span> ほん <span class="cop">です</span>。</span><br><small>Kore <span class="pq p-wa">wa</span> hon desu. — Questo è un libro.</small></td></tr>
+<tr><td lang="ja">それ</td><td>sore</td><td>quello (vicino a chi ascolta)</td><td><span lang="ja">それ <span class="p p-wa" title="は — tema">は</span> なん <span class="cop">です</span><span class="p p-ka" title="か — domanda">か</span>。</span><br><small>Sore <span class="pq p-wa">wa</span> nan desu <span class="pq p-ka">ka</span>. — Che cos’è quello?</small></td></tr>
+<tr><td lang="ja">あれ</td><td>are</td><td>quello là (lontano da entrambi)</td><td><span lang="ja">あれ <span class="p p-wa" title="は — tema">は</span> <ruby>学校<rt>がっこう</rt></ruby> <span class="cop">です</span>。</span><br><small>Are <span class="pq p-wa">wa</span> gakkou desu. — Quello è una scuola.</small></td></tr>
+<tr><td lang="ja">この + nome</td><td>kono</td><td>questo… (davanti a un nome)</td><td><span lang="ja">この ほん</span><br><small>kono hon — questo libro</small></td></tr>
+<tr><td lang="ja">その + nome</td><td>sono</td><td>quel… (vicino a chi ascolta)</td><td><span lang="ja">その ほん</span><br><small>sono hon — quel libro</small></td></tr>
+<tr><td lang="ja">あの + nome</td><td>ano</td><td>quel… (lontano)</td><td><span lang="ja">あの ほん</span><br><small>ano hon — quel libro là</small></td></tr>
+</table>
+</div>
+<p class="note">これ, それ, あれ stanno da soli; この, その, あの vogliono un nome. Per le persone si usa あの<ruby>人<rt>ひと</rt></ruby> (ano hito), non あれ.</p>
+<h3>Pronomi</h3>
+<div class="scroll">
+<table>
+<tr><th>Parola</th><th>Romaji</th><th>Significato</th></tr>
+<tr><td lang="ja">わたし</td><td>watashi</td><td>io</td></tr>
+<tr><td lang="ja">あなた</td><td>anata</td><td>tu (si preferisce nome + さん)</td></tr>
+<tr><td lang="ja">あの<ruby>人<rt>ひと</rt></ruby></td><td>ano hito</td><td>quella persona</td></tr>
+<tr><td lang="ja">〜さん</td><td>-san</td><td>signor/signora, titolo cortese dopo il nome</td></tr>
+</table>
+</div>
+<h3>Aggettivi: i colori</h3>
+<div class="scroll">
+<table>
+<tr><th>Aggettivo</th><th>Romaji</th><th>Significato</th></tr>
+<tr><td lang="ja"><ruby>赤<rt>あか</rt></ruby>い</td><td>akai</td><td>rosso</td></tr>
+<tr><td lang="ja"><ruby>青<rt>あお</rt></ruby>い</td><td>aoi</td><td>blu</td></tr>
+<tr><td lang="ja"><ruby>白<rt>しろ</rt></ruby>い</td><td>shiroi</td><td>bianco</td></tr>
+<tr><td lang="ja"><ruby>黒<rt>くろ</rt></ruby>い</td><td>kuroi</td><td>nero</td></tr>
+<tr><td lang="ja"><ruby>黄色<rt>きいろ</rt></ruby>い</td><td>kiiroi</td><td>giallo</td></tr>
+</table>
+</div>
+<p><span lang="ja"><ruby>赤<rt>あか</rt></ruby>い ほん</span><br><small>akai hon — un libro rosso</small><br><span lang="ja">その ほん <span class="p p-wa" title="は — tema">は</span> <ruby>赤<rt>あか</rt></ruby>い <span class="cop">です</span>。</span><br><small>Sono hon <span class="pq p-wa">wa</span> akai desu. — Quel libro è rosso.</small></p>
+<p class="note">Gli aggettivi in -い stanno davanti al nome (<ruby>赤<rt>あか</rt></ruby>い ほん) o prima di です. Il negativo si forma con くありません: <ruby>赤<rt>あか</rt></ruby>くありません akaku arimasen, «non è rosso». Non confonderlo con ではありません, che si usa con i nomi.</p>
+
+<div class="section-nav">
+<a href="#verbi">← Indietro: I verbi principali</a><a href="#domande">Avanti: Le parole interrogative →</a>
+</div>
+
+<h2 id="domande">6. Le parole interrogative</h2>
+<div class="scroll">
+<table>
+<tr><th>Parola</th><th>Romaji</th><th>Significato</th><th>Esempio</th></tr>
+<tr><td lang="ja">なに / なん</td><td>nani / nan</td><td>che cosa</td><td><span lang="ja">これ <span class="p p-wa" title="は — tema">は</span> なん <span class="cop">です</span><span class="p p-ka" title="か — domanda">か</span>。</span><br><small>Kore <span class="pq p-wa">wa</span> nan desu <span class="pq p-ka">ka</span>. — Che cos’è questo?</small></td></tr>
+<tr><td lang="ja">どこ</td><td>doko</td><td>dove</td><td><span lang="ja">ほん <span class="p p-wa" title="は — tema">は</span> どこ <span class="p p-ni" title="に — luogo di esistenza, momento">に</span> あり<span class="vend">ます</span><span class="p p-ka" title="か — domanda">か</span>。</span><br><small>Hon <span class="pq p-wa">wa</span> doko <span class="pq p-ni">ni</span> arimasu <span class="pq p-ka">ka</span>. — Dov’è il libro?</small></td></tr>
+<tr><td lang="ja">いつ</td><td>itsu</td><td>quando</td><td><span lang="ja">いつ <ruby>来<rt>き</rt></ruby><span class="vend">ます</span><span class="p p-ka" title="か — domanda">か</span>。</span><br><small>Itsu kimasu <span class="pq p-ka">ka</span>. — Quando vieni?</small></td></tr>
+<tr><td lang="ja">だれ</td><td>dare</td><td>chi</td><td><span lang="ja">あの <ruby>人<rt>ひと</rt></ruby> <span class="p p-wa" title="は — tema">は</span> だれ <span class="cop">です</span><span class="p p-ka" title="か — domanda">か</span>。</span><br><small>Ano hito <span class="pq p-wa">wa</span> dare desu <span class="pq p-ka">ka</span>. — Chi è quella persona?</small></td></tr>
+<tr><td lang="ja">どう</td><td>dou</td><td>come (è?), che ne pensi</td><td><span lang="ja">おちゃ <span class="p p-wa" title="は — tema">は</span> どう <span class="cop">です</span><span class="p p-ka" title="か — domanda">か</span>。</span><br><small>Ocha <span class="pq p-wa">wa</span> dou desu <span class="pq p-ka">ka</span>. — Com’è il tè?</small></td></tr>
+</table>
+</div>
+<h3>Combinazioni utili</h3>
+<div class="scroll">
+<table>
+<tr><th>Espressione</th><th>Romaji</th><th>Significato</th></tr>
+<tr><td lang="ja"><ruby>何<rt>なん</rt></ruby><ruby>時<rt>じ</rt></ruby> <span class="cop">です</span><span class="p p-ka" title="か — domanda">か</span></td><td>nanji desu ka</td><td>che ore sono?</td></tr>
+<tr><td lang="ja"><ruby>何<rt>なん</rt></ruby><ruby>曜日<rt>ようび</rt></ruby> <span class="cop">です</span><span class="p p-ka" title="か — domanda">か</span></td><td>nanyoubi desu ka</td><td>che giorno della settimana è?</td></tr>
+<tr><td lang="ja">なに <span class="p p-de" title="で — mezzo, strumento">で</span> <ruby>行<rt>い</rt></ruby>き<span class="vend">ます</span><span class="p p-ka" title="か — domanda">か</span></td><td>nani de ikimasu ka</td><td>con che mezzo vai?</td></tr>
+<tr><td lang="ja">だれ <span class="p p-to" title="と — con">と</span> <ruby>行<rt>い</rt></ruby>き<span class="vend">ます</span><span class="p p-ka" title="か — domanda">か</span></td><td>dare to ikimasu ka</td><td>con chi vai?</td></tr>
+<tr><td lang="ja">だれ <span class="p p-no" title="の — di">の</span> ほん <span class="cop">です</span><span class="p p-ka" title="か — domanda">か</span></td><td>dare no hon desu ka</td><td>di chi è il libro?</td></tr>
+</table>
+</div>
+<p class="note">Davanti a <span class="cop" lang="ja">です</span> si legge なん (nan); davanti a <span class="p p-de" lang="ja">で</span> si legge なに (nani).</p>
+
+<div class="section-nav">
+<a href="#dimostrativi">← Indietro: Dimostrativi, pronomi e aggettivi</a><a href="#saluti">Avanti: Saluti e frasi più diffuse →</a>
+</div>
+
+<h2 id="saluti">7. Saluti e frasi più diffuse</h2>
+<div class="scroll">
+<table>
+<tr><th>Giapponese</th><th>Romaji</th><th>Significato</th></tr>
+<tr><td lang="ja">おはよう ござい<span class="vend">ます</span></td><td>ohayou gozaimasu</td><td>buongiorno (mattina)</td></tr>
+<tr><td lang="ja">こんにちは</td><td>konnichiwa</td><td>buongiorno, buon pomeriggio</td></tr>
+<tr><td lang="ja">こんばんは</td><td>konbanwa</td><td>buonasera</td></tr>
+<tr><td lang="ja">おやすみ なさい</td><td>oyasumi nasai</td><td>buonanotte</td></tr>
+<tr><td lang="ja">さようなら</td><td>sayounara</td><td>arrivederci</td></tr>
+<tr><td lang="ja">はじめまして</td><td>hajimemashite</td><td>piacere (la prima volta)</td></tr>
+<tr><td lang="ja">よろしく おねがいし<span class="vend">ます</span></td><td>yoroshiku onegaishimasu</td><td>mi raccomando, piacere di conoscerti</td></tr>
+<tr><td lang="ja">わたし <span class="p p-wa" title="は — tema">は</span> 〜 <span class="cop">です</span></td><td>watashi wa … desu</td><td>sono…</td></tr>
+<tr><td lang="ja">ありがとう ござい<span class="vend">ます</span></td><td>arigatou gozaimasu</td><td>grazie</td></tr>
+<tr><td lang="ja">どういたしまして</td><td>douitashimashite</td><td>prego</td></tr>
+<tr><td lang="ja">すみ<span class="vend">ません</span></td><td>sumimasen</td><td>scusi, mi dispiace; permesso</td></tr>
+<tr><td lang="ja">ごめん なさい</td><td>gomen nasai</td><td>scusa</td></tr>
+<tr><td lang="ja">はい / いいえ</td><td>hai / iie</td><td>sì / no</td></tr>
+<tr><td lang="ja">ええ</td><td>ee</td><td>sì (colloquiale)</td></tr>
+<tr><td lang="ja">いただき<span class="vend">ます</span></td><td>itadakimasu</td><td>prima di mangiare</td></tr>
+<tr><td lang="ja">ごちそうさま <span class="cop">でした</span></td><td>gochisousama deshita</td><td>dopo aver mangiato</td></tr>
+<tr><td lang="ja">いらっしゃいませ</td><td>irasshaimase</td><td>benvenuto (nei negozi)</td></tr>
+<tr><td lang="ja">いい<span class="cop">です</span>ね</td><td>ii desu ne</td><td>bella idea, che bello</td></tr>
+<tr><td lang="ja">メリー クリスマス</td><td>merii kurisumasu</td><td>Buon Natale</td></tr>
+<tr><td lang="ja">よい おとしを</td><td>yoi otoshi o</td><td>buon fine anno</td></tr>
+<tr><td lang="ja">あけまして おめでとう ござい<span class="vend">ます</span></td><td>akemashite omedetou gozaimasu</td><td>buon anno</td></tr>
+<tr><td lang="ja">ことし <span class="p p-mo" title="も — anche">も</span> よろしく おねがいし<span class="vend">ます</span></td><td>kotoshi mo yoroshiku onegaishimasu</td><td>anche quest’anno, contiamo su di te</td></tr>
+</table>
+</div>
+<p class="note">こんにちは e こんばんは si scrivono con <span class="p p-wa" lang="ja">は</span>, ma si leggono <strong class="pq p-wa">wa</strong>. <ruby>行<rt>い</rt></ruby>きませんか e <ruby>行<rt>い</rt></ruby>きましょう servono per invitare. Un rifiuto cortese è すみません、ちょっと…</p>
+
+<div class="section-nav">
+<a href="#domande">← Indietro: Le parole interrogative</a>
+</div>
+
+<p class="small">Guida di riferimento per il corso di giapponese per principianti a cura di Davide Chiaramonte e Perplexity AI.</p>
+</main>
+<script src="../js/main.js"></script>
+</body>
+</html>
